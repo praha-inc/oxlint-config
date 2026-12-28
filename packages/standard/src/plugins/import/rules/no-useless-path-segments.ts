@@ -29,24 +29,27 @@ const hasSiblingModule = (directory: string, importPath: string): boolean => {
 };
 
 const getProposedPath = (importPath: string, filename: string): string | undefined => {
+  const directory = path.dirname(filename);
   const normalized = toRelativePath(path.posix.normalize(importPath));
-  if (normalized !== importPath) {
-    // A path that ends in `/`, `/.` or `/..` always means a directory.
-    const isAmbiguous = /\/\.{0,2}$/.test(importPath) && hasSiblingModule(path.dirname(filename), normalized);
-    return isAmbiguous ? undefined : normalized;
-  }
+
+  // A path that ends in `/`, `/.` or `/..` always means a directory.
+  // The trailing slash has to stay when a module file has the same name.
+  const needsSlash = /\/\.{0,2}$/.test(importPath) && hasSiblingModule(directory, normalized);
+  const suffix = needsSlash ? '/' : '';
+  if (`${normalized}${suffix}` !== importPath) return `${normalized}${suffix}`;
 
   // Only a path that climbs up can come back down into a directory it has just left.
   if (!importPath.startsWith('../')) return undefined;
 
-  const directory = path.dirname(filename);
-  const relative = path.relative(directory, path.resolve(directory, importPath)).replaceAll(path.sep, '/');
+  const relative = path.relative(directory, path.resolve(directory, normalized)).replaceAll(path.sep, '/');
   const shortest = toRelativePath(relative || '.');
-  if (countParents(shortest) >= countParents(importPath)) return undefined;
+  if (countParents(shortest) >= countParents(normalized)) return undefined;
+
+  const isAncestor = shortest === '.' || shortest.endsWith('..');
+  if (!isAncestor) return `${shortest}${suffix}`;
 
   // `../foo` inside `foo` may be the file `../foo.ts` instead of the current directory.
-  const isAncestor = shortest === '.' || shortest.endsWith('..');
-  return isAncestor && hasSiblingModule(directory, importPath) ? undefined : shortest;
+  return !needsSlash && hasSiblingModule(directory, normalized) ? undefined : shortest;
 };
 
 export const noUselessPathSegments = defineRule({

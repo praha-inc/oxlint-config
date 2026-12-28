@@ -24,8 +24,6 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
     { filename, code: 'import "./malformed.js"' },
     { filename, code: 'import "./test-module"' },
     { filename, code: 'import "./bar/"' },
-    { filename, code: 'import "./bar/."' },
-    { filename, code: 'import "./bar/nested/.."' },
     { filename, code: 'import "."' },
     { filename, code: 'import ".."' },
     { filename, code: 'import fs from "fs"' },
@@ -129,6 +127,38 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
       code: 'import "../deep"',
       output: 'import "."',
       errors: useless('../deep', '.'),
+    },
+
+    // The trailing slash stays when it tells `bar/index.ts` from `bar.ts`
+    {
+      filename,
+      code: 'import ".//bar/"',
+      output: 'import "./bar/"',
+      errors: useless('.//bar/', './bar/'),
+    },
+    {
+      filename,
+      code: 'import "./bar/."',
+      output: 'import "./bar/"',
+      errors: useless('./bar/.', './bar/'),
+    },
+    {
+      filename,
+      code: 'import "./bar/nested/.."',
+      output: 'import "./bar/"',
+      errors: useless('./bar/nested/..', './bar/'),
+    },
+    {
+      filename,
+      code: 'import "../fixtures/bar/"',
+      output: 'import "./bar/"',
+      errors: useless('../fixtures/bar/', './bar/'),
+    },
+    {
+      filename: path.join(fixtures, 'bar/foo.ts'),
+      code: 'import "../bar/"',
+      output: 'import "."',
+      errors: useless('../bar/', '.'),
     },
 
     // `.` is the current directory, even though `bar.ts` is next to it
