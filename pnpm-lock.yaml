@@ -256,7 +256,7 @@ importers:
   packages/standard:
     dependencies:
       '@oxlint/plugins':
-        specifier: ^1.79.0
+        specifier: ^1.99.0
         version: 1.99.0
       '@praha/byethrow-oxlint':
         specifier: ^0.13.0
