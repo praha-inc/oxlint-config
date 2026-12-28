@@ -52,7 +52,7 @@
   "devDependencies": {
     "@praha/oxlint-config-standard": "workspace:*",
     "@rslib/core": "1.1.4",
-    "oxlint": "1.95.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
