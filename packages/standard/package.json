@@ -21,13 +21,25 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
-    "require": {
-      "types": "./dist/cjs/index.d.ts",
-      "default": "./dist/cjs/index.cjs"
+    ".": {
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.cjs"
+      },
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      }
     },
-    "import": {
-      "types": "./dist/esm/index.d.ts",
-      "default": "./dist/esm/index.js"
+    "./plugins/import": {
+      "require": {
+        "types": "./dist/cjs/plugins/import/index.d.ts",
+        "default": "./dist/cjs/plugins/import/index.cjs"
+      },
+      "import": {
+        "types": "./dist/esm/plugins/import/index.d.ts",
+        "default": "./dist/esm/plugins/import/index.js"
+      }
     }
   },
   "main": "./dist/cjs/index.cjs",
@@ -36,7 +48,8 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "rslib build",
@@ -46,15 +59,17 @@
     "lint:type": "tsc --noEmit"
   },
   "dependencies": {
+    "@oxlint/plugins": "^1.79.0",
     "@praha/byethrow-oxlint": "^0.13.0",
     "@praha/oxlint-config-internal": "workspace:*",
     "@stylistic/eslint-plugin": "^6.0.0",
-    "eslint-plugin-import-x": "^4.16.1",
     "eslint-plugin-unicorn": "^64.0.0",
     "globals": "^17.4.0"
   },
   "devDependencies": {
     "@rslib/core": "1.1.4",
+    "@types/node": "26.6.12",
+    "dedent": "1.7.2",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.1.2",

@@ -24,6 +24,7 @@ export default defineConfig({
       index: [
         './src/**',
         '!**/*.test.*',
+        '!./src/tester.ts',
       ],
     },
     tsconfigPath: './tsconfig.build.json',
