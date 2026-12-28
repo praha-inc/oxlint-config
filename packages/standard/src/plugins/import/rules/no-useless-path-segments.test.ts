@@ -24,9 +24,12 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
     { filename, code: 'import "./malformed.js"' },
     { filename, code: 'import "./test-module"' },
     { filename, code: 'import "./bar/"' },
+    { filename, code: 'import "./bar/."' },
+    { filename, code: 'import "./bar/nested/.."' },
     { filename, code: 'import "."' },
     { filename, code: 'import ".."' },
     { filename, code: 'import fs from "fs"' },
+    { filename, code: 'import ".prisma/client"' },
     { filename, code: 'import "../index"' },
     { filename, code: 'import "@/importType/index"' },
     { filename, code: 'import "../other/malformed"' },
@@ -106,6 +109,13 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
       code: 'import type { Foo } from "./deep//a"',
       output: 'import type { Foo } from "./deep/a"',
       errors: useless('./deep//a', './deep/a'),
+    },
+
+    {
+      filename,
+      code: 'import "./test-module/."',
+      output: 'import "./test-module"',
+      errors: useless('./test-module/.', './test-module'),
     },
 
     // Paths that leave the directory of the file and come back

@@ -31,7 +31,8 @@ const hasSiblingModule = (directory: string, importPath: string): boolean => {
 const getProposedPath = (importPath: string, filename: string): string | undefined => {
   const normalized = toRelativePath(path.posix.normalize(importPath));
   if (normalized !== importPath) {
-    const isAmbiguous = importPath.endsWith('/') && hasSiblingModule(path.dirname(filename), normalized);
+    // A path that ends in `/`, `/.` or `/..` always means a directory.
+    const isAmbiguous = /\/\.{0,2}$/.test(importPath) && hasSiblingModule(path.dirname(filename), normalized);
     return isAmbiguous ? undefined : normalized;
   }
 
@@ -64,7 +65,8 @@ export const noUselessPathSegments = defineRule({
       if (source?.type !== 'Literal' || typeof source.value !== 'string') return;
 
       const importPath = source.value;
-      if (!importPath.startsWith('.')) return;
+      // A leading dot alone does not make a path relative, as in `.prisma/client`.
+      if (!/^\.\.?(?:\/|$)/.test(importPath)) return;
       // Slashes and dots in a query or a hash are not path segments.
       if (/[#?]/.test(importPath)) return;
 
