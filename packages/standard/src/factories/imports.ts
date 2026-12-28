@@ -5,17 +5,12 @@ export const imports = () => defineConfig({
     'import',
   ],
   jsPlugins: [
-    { name: 'import-x-js', specifier: 'eslint-plugin-import-x' },
-    { name: 'praha-import', specifier: '@praha/oxlint-config-standard/plugins/import' },
+    { name: 'import-x-js', specifier: '@praha/oxlint-config-standard/plugins/import' },
   ],
   rules: {
     // Not Built-in import plugin
-    'import-x-js/order': ['error', {
-      'groups': ['builtin', 'external', 'internal', ['index', 'parent', 'sibling'], 'object', 'type'],
-      'newlines-between': 'always',
-      'pathGroupsExcludedImportTypes': ['builtin'],
-      'alphabetize': { order: 'asc', caseInsensitive: true },
-    }],
+    'import-x-js/no-useless-path-segments': 'error',
+    'import-x-js/order': 'error',
 
     // Built-in import plugin
     'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
@@ -55,8 +50,5 @@ export const imports = () => defineConfig({
     'import/no-webpack-loader-syntax': 'off',
     'import/prefer-default-export': 'off',
     'import/unambiguous': 'off',
-
-    // Custom import plugin
-    'praha-import/no-useless-path-segments': 'error',
   },
 });
