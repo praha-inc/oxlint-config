@@ -32,13 +32,13 @@ type Edit = {
 
 const GROUPS: ImportGroup[] = ['builtin', 'external', 'internal', 'relative', 'object', 'type', 'unknown'];
 
-const toEntry = (sourceCode: SourceCode, node: ESTree.Node): ImportEntry | undefined => {
+const toEntry = ({ sourceCode, physicalFilename }: Context, node: ESTree.Node): ImportEntry | undefined => {
   if (node.type === 'ImportDeclaration') {
     // The position of a side effect import matters, so it is left where it is.
     if (node.specifiers.length === 0) return undefined;
 
     const specifier = node.source.value;
-    const group = node.importKind === 'type' ? 'type' : getImportGroup(specifier);
+    const group = node.importKind === 'type' ? 'type' : getImportGroup(specifier, physicalFilename);
     return group && { node, specifier, label: specifier, group, position: 0 };
   }
 
@@ -50,7 +50,7 @@ const toEntry = (sourceCode: SourceCode, node: ESTree.Node): ImportEntry | undef
     }
 
     const specifier = moduleReference.expression.value;
-    const group = node.importKind === 'type' ? 'type' : getImportGroup(specifier);
+    const group = node.importKind === 'type' ? 'type' : getImportGroup(specifier, physicalFilename);
     return group && { node, specifier, label: specifier, group, position: 0 };
   }
 
@@ -242,7 +242,7 @@ export const order = defineRule({
   createOnce: (context) => {
     const check = (body: ESTree.Node[]): void => {
       const entries = body
-        .map((node) => toEntry(context.sourceCode, node))
+        .map((node) => toEntry(context, node))
         .filter((entry) => entry !== undefined);
       if (entries.length < 2) return;
 

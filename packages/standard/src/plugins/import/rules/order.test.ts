@@ -1,7 +1,12 @@
+import path from 'node:path';
+
 import dedent from 'dedent';
 
 import { ruleTester } from '../../../tester';
 import { order } from './order';
+
+// The nearest `package.json` of this file has the name `@fixtures/self`.
+const filename = path.resolve(import.meta.dirname, '../../../../fixtures/self/nested/foo.ts');
 
 const wrongOrder = (secondImport: string, direction: 'before' | 'after', firstImport: string) => ({
   messageId: 'order',
@@ -37,6 +42,19 @@ ruleTester.run('order', order, {
       import alias from '@/foo';
       import home from '~/foo';
     `,
+    // The own package is internal
+    {
+      filename,
+      code: dedent`
+        import other from '@fixtures/self-other';
+        import { describe } from 'vitest';
+
+        import self from '@fixtures/self';
+        import foo from '@fixtures/self/foo';
+
+        import sibling from './sibling';
+      `,
+    },
     // A single import
     'import fs from "fs";',
     // Case is ignored
@@ -141,6 +159,23 @@ ruleTester.run('order', order, {
         // end
       `,
       errors: [wrongOrder('`./b` import', 'before', 'import of `@/a`')],
+    },
+
+    {
+      filename,
+      code: dedent`
+        import self from '@fixtures/self/foo';
+
+        import { describe } from 'vitest';
+        // end
+      `,
+      output: dedent`
+        import { describe } from 'vitest';
+        import self from '@fixtures/self/foo';
+
+        // end
+      `,
+      errors: [wrongOrder('`vitest` import', 'before', 'import of `@fixtures/self/foo`')],
     },
 
     // Alphabetical order
