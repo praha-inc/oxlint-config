@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@praha/oxlint-config-internal": "workspace:*",
-    "eslint-plugin-storybook": "^10.2.19"
+    "eslint-plugin-storybook": "^11.0.0"
   },
   "devDependencies": {
     "@praha/oxlint-config-standard": "workspace:*",
@@ -59,8 +59,7 @@
   },
   "peerDependencies": {
     "oxlint": "^1.79.0",
-    "oxlint-tsgolint": ">=0.20.0",
-    "storybook": "^10.3.5"
+    "oxlint-tsgolint": ">=0.20.0"
   },
   "publishConfig": {
     "provenance": true
