@@ -65,6 +65,8 @@ export const noUselessPathSegments = defineRule({
 
       const importPath = source.value;
       if (!importPath.startsWith('.')) return;
+      // Slashes and dots in a query or a hash are not path segments.
+      if (/[#?]/.test(importPath)) return;
 
       const proposedPath = getProposedPath(importPath, context.physicalFilename);
       if (proposedPath === undefined) return;

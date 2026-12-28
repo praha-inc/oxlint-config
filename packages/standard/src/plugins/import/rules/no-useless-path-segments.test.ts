@@ -31,6 +31,8 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
     { filename, code: 'import "@/importType/index"' },
     { filename, code: 'import "../other/malformed"' },
     { filename, code: 'import "../../fixtures/malformed"' },
+    { filename, code: 'import "./malformed?path=a//b"' },
+    { filename, code: 'import "./malformed#a/../b"' },
     { filename, code: 'export const foo = 1' },
     { filename, code: 'export { foo } from "./malformed"' },
     { filename, code: 'export * from "./malformed"' },
