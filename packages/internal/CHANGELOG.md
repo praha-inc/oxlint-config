@@ -1,5 +1,15 @@
 # @praha/oxlint-config-internal
 
+## 1.1.0
+
+### Minor Changes
+
+- [#275](https://github.com/praha-inc/oxlint-config/pull/275) [`08d3b47`](https://github.com/praha-inc/oxlint-config/commit/08d3b4795f186fde0067e6903c733965278942da) Thanks [@Karibash](https://github.com/Karibash)! - Complete vitest plugin rule configuration
+
+### Patch Changes
+
+- [#326](https://github.com/praha-inc/oxlint-config/pull/326) [`eda67e7`](https://github.com/praha-inc/oxlint-config/commit/eda67e77e739ce09fed4bd3f86a9779e2c51e111) Thanks [@renovate](https://github.com/apps/renovate)! - Update oxlint peer dependency to ^1.99.0
+
 ## 1.0.3
 
 No changes in this release.

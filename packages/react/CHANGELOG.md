@@ -1,5 +1,20 @@
 # @praha/oxlint-config-react
 
+## 1.1.0
+
+### Minor Changes
+
+- [#335](https://github.com/praha-inc/oxlint-config/pull/335) [`be757e6`](https://github.com/praha-inc/oxlint-config/commit/be757e692414b4acb41da2062738e89beb10ce8f) Thanks [@renovate](https://github.com/apps/renovate)! - Update `eslint-plugin-storybook` to v11 and remove `storybook` from the peer dependencies, as the plugin does not depend on it anymore.
+  
+  - `storybook/static-csf-properties` is enabled.
+  - `storybook/meta-inline-properties` is removed, as it does not exist in v11.
+
+### Patch Changes
+
+- [#326](https://github.com/praha-inc/oxlint-config/pull/326) [`eda67e7`](https://github.com/praha-inc/oxlint-config/commit/eda67e77e739ce09fed4bd3f86a9779e2c51e111) Thanks [@renovate](https://github.com/apps/renovate)! - Update oxlint peer dependency to ^1.99.0
+- Updated dependencies [[`08d3b47`](https://github.com/praha-inc/oxlint-config/commit/08d3b4795f186fde0067e6903c733965278942da), [`eda67e7`](https://github.com/praha-inc/oxlint-config/commit/eda67e77e739ce09fed4bd3f86a9779e2c51e111)]:
+  - @praha/oxlint-config-internal@1.1.0
+
 ## 1.0.3
 
 ### Patch Changes
