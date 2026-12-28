@@ -59,7 +59,7 @@
     "lint:type": "tsc --noEmit"
   },
   "dependencies": {
-    "@oxlint/plugins": "^1.79.0",
+    "@oxlint/plugins": "^1.99.0",
     "@praha/byethrow-oxlint": "^0.13.0",
     "@praha/oxlint-config-internal": "workspace:*",
     "@stylistic/eslint-plugin": "^6.0.0",
@@ -70,13 +70,13 @@
     "@rslib/core": "1.1.4",
     "@types/node": "26.6.12",
     "dedent": "1.7.2",
-    "oxlint": "1.95.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "oxlint": "^1.79.0",
+    "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.0.0"
   },
   "publishConfig": {
