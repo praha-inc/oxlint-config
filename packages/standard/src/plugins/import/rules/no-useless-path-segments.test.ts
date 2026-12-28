@@ -110,7 +110,6 @@ ruleTester.run('no-useless-path-segments', noUselessPathSegments, {
       output: 'import type { Foo } from "./deep/a"',
       errors: useless('./deep//a', './deep/a'),
     },
-
     {
       filename,
       code: 'import "./test-module/."',
