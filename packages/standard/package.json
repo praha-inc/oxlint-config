@@ -63,7 +63,7 @@
     "@praha/byethrow-oxlint": "^0.13.0",
     "@praha/oxlint-config-internal": "workspace:*",
     "@stylistic/eslint-plugin": "^6.0.0",
-    "eslint-plugin-unicorn": "^64.0.0",
+    "eslint-plugin-unicorn": "^81.0.0",
     "globals": "^17.4.0"
   },
   "devDependencies": {
