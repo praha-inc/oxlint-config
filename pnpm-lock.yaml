@@ -232,7 +232,7 @@ importers:
         version: link:../internal
       eslint-plugin-storybook:
         specifier: ^11.0.0
-        version: 11.1.0(eslint@10.16.0)(typescript@7.1.2)
+        version: 11.1.2(eslint@10.16.0)(typescript@7.1.2)
     devDependencies:
       '@praha/oxlint-config-standard':
         specifier: workspace:*
@@ -1340,8 +1340,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-plugin-storybook@11.1.0:
-    resolution: {integrity: sha512-J/6IxUJ/qQa0x7nthmJhzVHZbpWxhY+2/RDcN+mhT7yUAx6j6Z9k5BEExKTKSvkbw7NZ858LNBqRWBsSxe60kw==}
+  eslint-plugin-storybook@11.1.2:
+    resolution: {integrity: sha512-8agFaeDlwvp/JS3vh9i/Hmx60RskZDVCpdiFHz1CkEmwhj90k/CR3N1ZZBOihlsRzvP6+5ZhuSqjDZGy3l8PKw==}
     peerDependencies:
       eslint: '>=8'
 
@@ -2731,7 +2731,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-storybook@11.1.0(eslint@10.16.0)(typescript@7.1.2):
+  eslint-plugin-storybook@11.1.2(eslint@10.16.0)(typescript@7.1.2):
     dependencies:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@7.1.2)
